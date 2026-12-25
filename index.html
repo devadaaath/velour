@@ -8,458 +8,733 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Velour</title>
-  <link rel="manifest" href="./manifest.json" />
-
-  <!-- Fonts: Clean Sans + Malayalam + Editorial Serif -->
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600;700&family=Noto+Sans+Malayalam:wght@400;500;600&display=swap" rel="stylesheet" />
-
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          fontFamily: {
-            serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
-            sans: ['Inter', '"Noto Sans Malayalam"', 'system-ui', '-apple-system', 'sans-serif']
-          }
-        }
-      }
-    };
-  </script>
-
+  <!-- Zero external scripts or fonts: instant load even on slow 4G -->
   <style>
     /* ============================================================
-       DESIGN TOKENS: Midnight Slate (Dark) & Daylight Sky (Light)
+       1. THEME TOKENS (Dark Slate Default + Light Sky Option)
        ============================================================ */
     :root {
-      --bg-base: #151E27;
-      --bg-radial: radial-gradient(circle at 18% 12%, rgba(56, 134, 214, 0.12), transparent 46%),
-                   radial-gradient(circle at 86% 82%, rgba(78, 164, 246, 0.08), transparent 48%);
-      --bg-surface: #1D2834;
-      --bg-elevated: #243242;
-      --bg-bubble-partner: #212D3B;
-      --bubble-partner-tail: #212D3B;
-      --bg-bubble-mine: linear-gradient(135deg, #4AA1F0 0%, #368CE0 100%);
-      --bubble-mine-tail: #368CE0;
-      --bubble-mine-text: #FFFFFF;
-      --bubble-mine-meta: rgba(255, 255, 255, 0.8);
-      --pill-bg: rgba(31, 43, 56, 0.94);
+      --bg: #151E27;
+      --bg-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180' fill='none' stroke='%2391AFCC' stroke-opacity='0.09' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 30l22-8-8 22-4-10-10-4z'/%3E%3Cpath d='M92 34c-5-8-16-5-16 4 0 7 16 15 16 15s16-8 16-15c0-9-11-12-16-4z'/%3E%3Cpath d='M146 22a12 12 0 1 0 14 18 10 10 0 1 1-14-18z'/%3E%3Cpath d='M44 96v-20l15-4v20'/%3E%3Ccircle cx='40' cy='97' r='4'/%3E%3Ccircle cx='55' cy='93' r='4'/%3E%3Cpath d='M110 98h22a7 7 0 0 0 1-14 10 10 0 0 0-19-2 6 6 0 0 0-4 16z'/%3E%3Cpath d='M22 150v-8a11 11 0 0 1 22 0v8'/%3E%3Crect x='19' y='148' width='6' height='10' rx='3'/%3E%3Crect x='41' y='148' width='6' height='10' rx='3'/%3E%3Cpath d='M86 145v10M93 139v22M100 143v14M107 137v26M114 144v12'/%3E%3Cpath d='M150 124l2 5 5 2-5 2-2 5-2-5-5-2 5-2z'/%3E%3C/svg%3E");
+      --surface: #1E2936;
+      --elevated: #263445;
+      --pill-bg: #202C3A;
       --pill-border: rgba(255, 255, 255, 0.08);
-      --border-subtle: rgba(255, 255, 255, 0.08);
-      --border-gold: rgba(78, 164, 246, 0.36);
-      --text-primary: #F2F6FA;
-      --text-secondary: #B4C3D3;
-      --text-muted: #7C8FA3;
+      --bubble-partner: #212D3B;
+      --bubble-mine-1: #4AA1F0;
+      --bubble-mine-2: #358BE0;
+      --text: #F2F6FA;
+      --text-2: #B4C3D3;
+      --muted: #7F93A8;
       --accent: #4EA4F6;
-      --accent-soft: #3182CE;
-      --accent-ink: #FFFFFF;
-      --rose-tint: #F09BB8;
-      --capsule-bg: rgba(15, 23, 31, 0.56);
-      --capsule-mine-bg: rgba(255, 255, 255, 0.18);
-      --wave-idle: rgba(180, 195, 211, 0.34);
+      --accent-dark: #2B7EC9;
+      --rose: #F09BB8;
+      --danger: #F06C76;
+      --cyan: #54C7EC;
+      --capsule-bg: rgba(12, 19, 26, 0.5);
+      --capsule-mine: rgba(255, 255, 255, 0.2);
+      --wave-off: rgba(180, 195, 211, 0.3);
+      --wave-off-mine: rgba(255, 255, 255, 0.38);
       --quote-bg: rgba(78, 164, 246, 0.14);
-      --quote-bar: #54C7EC;
-      --date-pill-bg: rgba(24, 34, 45, 0.86);
-      --doodle-stroke: rgba(145, 175, 204, 0.11);
-      --qr-bg: #FFFFFF;
+      --date-bg: rgba(20, 30, 40, 0.85);
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
     }
 
     html[data-theme="light"] {
-      --bg-base: #DCE8F2;
-      --bg-radial: radial-gradient(circle at 20% 10%, rgba(78, 164, 246, 0.18), transparent 46%),
-                   radial-gradient(circle at 80% 85%, rgba(126, 214, 194, 0.18), transparent 46%);
-      --bg-surface: #FFFFFF;
-      --bg-elevated: #F1F6FB;
-      --bg-bubble-partner: #FFFFFF;
-      --bubble-partner-tail: #FFFFFF;
-      --bg-bubble-mine: linear-gradient(135deg, #4AA1F0 0%, #2F86DC 100%);
-      --bubble-mine-tail: #2F86DC;
-      --bubble-mine-text: #FFFFFF;
-      --bubble-mine-meta: rgba(255, 255, 255, 0.86);
-      --pill-bg: rgba(255, 255, 255, 0.94);
-      --pill-border: rgba(25, 55, 85, 0.1);
-      --border-subtle: rgba(25, 55, 85, 0.09);
-      --border-gold: rgba(47, 134, 220, 0.35);
-      --text-primary: #142230;
-      --text-secondary: #3E546A;
-      --text-muted: #6C8299;
+      --bg: #DCE8F2;
+      --bg-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180' fill='none' stroke='%2322486C' stroke-opacity='0.09' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 30l22-8-8 22-4-10-10-4z'/%3E%3Cpath d='M92 34c-5-8-16-5-16 4 0 7 16 15 16 15s16-8 16-15c0-9-11-12-16-4z'/%3E%3Cpath d='M146 22a12 12 0 1 0 14 18 10 10 0 1 1-14-18z'/%3E%3Cpath d='M44 96v-20l15-4v20'/%3E%3Ccircle cx='40' cy='97' r='4'/%3E%3Ccircle cx='55' cy='93' r='4'/%3E%3Cpath d='M110 98h22a7 7 0 0 0 1-14 10 10 0 0 0-19-2 6 6 0 0 0-4 16z'/%3E%3Cpath d='M22 150v-8a11 11 0 0 1 22 0v8'/%3E%3Crect x='19' y='148' width='6' height='10' rx='3'/%3E%3Crect x='41' y='148' width='6' height='10' rx='3'/%3E%3Cpath d='M86 145v10M93 139v22M100 143v14M107 137v26M114 144v12'/%3E%3Cpath d='M150 124l2 5 5 2-5 2-2 5-2-5-5-2 5-2z'/%3E%3C/svg%3E");
+      --surface: #FFFFFF;
+      --elevated: #EFF4F9;
+      --pill-bg: #FFFFFF;
+      --pill-border: rgba(25, 55, 85, 0.12);
+      --bubble-partner: #FFFFFF;
+      --text: #142230;
+      --text-2: #3F556B;
+      --muted: #6C8299;
       --accent: #2B82D9;
-      --accent-soft: #1F68B5;
-      --accent-ink: #FFFFFF;
-      --rose-tint: #D65F89;
-      --capsule-bg: rgba(226, 236, 246, 0.72);
-      --capsule-mine-bg: rgba(255, 255, 255, 0.22);
-      --wave-idle: rgba(40, 68, 96, 0.26);
-      --quote-bg: rgba(47, 134, 220, 0.09);
-      --quote-bar: #2B82D9;
-      --date-pill-bg: rgba(28, 48, 68, 0.65);
-      --doodle-stroke: rgba(34, 72, 108, 0.1);
-      --qr-bg: #FFFFFF;
+      --accent-dark: #1E63AC;
+      --rose: #D65F89;
+      --danger: #D94857;
+      --cyan: #1A94C4;
+      --capsule-bg: rgba(220, 232, 244, 0.72);
+      --capsule-mine: rgba(255, 255, 255, 0.24);
+      --wave-off: rgba(40, 68, 96, 0.26);
+      --wave-off-mine: rgba(255, 255, 255, 0.4);
+      --quote-bg: rgba(43, 130, 217, 0.1);
+      --date-bg: rgba(28, 48, 68, 0.65);
+      --shadow: 0 2px 10px rgba(20, 40, 65, 0.1);
     }
 
-    * {
+    /* ============================================================
+       2. RESET & BASE LAYOUT (Zero Blur, Zero Repaint Loops)
+       ============================================================ */
+    *, *::before, *::after {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
     }
 
-    button {
-      touch-action: manipulation;
-    }
-
-    html,
-    body {
+    html, body {
       margin: 0;
       padding: 0;
       width: 100%;
       height: 100%;
       overflow: hidden;
-      background-color: var(--bg-base);
-      background-image: var(--bg-radial);
-      color: var(--text-primary);
-      font-family: Inter, "Noto Sans Malayalam", system-ui, -apple-system, sans-serif;
-      transition: background-color 0.25s ease, color 0.2s ease;
+      background-color: var(--bg);
+      background-image: var(--bg-tile);
+      background-size: 180px 180px;
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Malayalam", sans-serif;
+      -webkit-font-smoothing: antialiased;
     }
 
-    /* Full-bleed repeating doodle wallpaper isolated on its own GPU layer */
-    .doodle-wallpaper {
-      position: fixed;
-      inset: 0;
+    button, input, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    button:active {
+      transform: scale(0.94);
+    }
+
+    .hidden { display: none !important; }
+
+    .app {
       width: 100%;
-      height: 100%;
-      pointer-events: none;
-      z-index: 1;
-      color: var(--doodle-stroke);
-      transform: translateZ(0);
-      contain: strict;
-    }
-
-    /* Dynamic Viewport Height container prevents mobile keyboard glitches */
-    .dvh-shell {
+      max-width: 720px;
       height: 100vh;
       height: 100dvh;
-      width: 100%;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
       position: relative;
-      z-index: 2;
     }
 
-    /* Lightweight Floating Pill Surface (no expensive blur lag on mobile) */
-    .tg-pill {
+    .pill {
       background: var(--pill-bg);
       border: 1px solid var(--pill-border);
-      box-shadow: 0 3px 12px rgba(0, 0, 0, 0.18);
+      box-shadow: var(--shadow);
     }
 
-    .surface-card {
-      background: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.28);
+    /* ============================================================
+       3. HEADER & NAV TABS
+       ============================================================ */
+    .header {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: max(10px, env(safe-area-inset-top)) 12px 6px;
     }
 
-    /* Isolated smooth scrolling list for 60fps on budget phones */
-    #messages-container {
-      -webkit-overflow-scrolling: touch;
-      overscroll-behavior-y: contain;
-      transform: translateZ(0);
-      contain: content;
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
 
-    .luxury-scroll::-webkit-scrollbar {
-      width: 5px;
-      height: 5px;
-    }
-    .luxury-scroll::-webkit-scrollbar-thumb {
-      background: rgba(140, 165, 190, 0.25);
+    .header-center {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 14px 5px 6px;
       border-radius: 999px;
+      text-align: left;
     }
-    .no-scrollbar::-webkit-scrollbar {
-      display: none;
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #5BB2FF, #338CE0);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
     }
-    .no-scrollbar {
-      -ms-overflow-style: none;
+
+    .header-meta { min-width: 0; flex: 1; }
+    .header-title {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-sub {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.2;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #6FD19D;
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .header-actions .icon-btn {
+      width: 34px;
+      height: 34px;
+    }
+
+    .nav-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 12px 6px;
+      overflow-x: auto;
       scrollbar-width: none;
     }
+    .nav-bar::-webkit-scrollbar { display: none; }
 
-    /* Outgoing Sky-Blue Bubble with crisp corner tail */
-    .bubble-mine {
-      background: var(--bg-bubble-mine);
-      color: var(--bubble-mine-text);
-      box-shadow: 0 1px 4px rgba(18, 72, 132, 0.24);
-      border: none;
+    .nav-tab {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--pill-bg);
+      color: var(--text-2);
+      border: 1px solid var(--pill-border);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-tab.active {
+      background: rgba(78, 164, 246, 0.22);
+      color: var(--text);
+      border-color: rgba(78, 164, 246, 0.55);
+    }
+    .badge {
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+      background: rgba(78, 164, 246, 0.2);
+      color: var(--accent);
+    }
+
+    /* ============================================================
+       4. MESSAGE LIST & BUBBLES (Smooth 60fps Android Scroll)
+       ============================================================ */
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .date-chip {
+      align-self: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--date-bg);
+      color: #F2F6FA;
+      font-size: 11px;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .empty-state {
+      margin: auto;
+      text-align: center;
+      max-width: 280px;
+      padding: 20px;
+      border-radius: 22px;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+    }
+    .empty-state h2 {
+      margin: 8px 0 6px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .empty-state p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .msg-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      width: 100%;
+    }
+    .msg-row.mine { justify-content: flex-end; }
+    .msg-row.partner { justify-content: flex-start; }
+
+    .bubble {
       position: relative;
+      max-width: 84%;
+      border-radius: 18px;
+      padding: 10px 12px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      word-break: break-word;
+    }
+    .bubble.mine {
+      background: linear-gradient(135deg, var(--bubble-mine-1), var(--bubble-mine-2));
+      color: #FFFFFF;
+      border-bottom-right-radius: 5px;
+      box-shadow: 0 2px 6px rgba(18, 72, 132, 0.25);
+    }
+    .bubble.partner {
+      background: var(--bubble-partner);
+      border: 1px solid var(--pill-border);
+      color: var(--text);
+      border-bottom-left-radius: 5px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
     }
 
-    .bubble-mine::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      right: -5px;
-      width: 12px;
-      height: 12px;
-      background: var(--bubble-mine-tail);
-      clip-path: polygon(0 0, 0 100%, 100% 100%);
-      border-bottom-right-radius: 2px;
+    .msg-text {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.45;
+      white-space: pre-wrap;
     }
 
-    /* Incoming Dark Slate Bubble with crisp corner tail */
-    .bubble-partner {
-      background: var(--bg-bubble-partner);
-      border: 1px solid var(--border-subtle);
-      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.18);
-      position: relative;
-    }
-
-    .bubble-partner::after {
-      content: "";
-      position: absolute;
-      bottom: 0;
-      left: -5px;
-      width: 12px;
-      height: 12px;
-      background: var(--bubble-partner-tail);
-      clip-path: polygon(100% 0, 0 100%, 100% 100%);
-      border-bottom-left-radius: 2px;
-    }
-
-    /* Quoted Callout Bar for Time-Lock Notes */
-    .tg-quote-box {
+    .quote-box {
       background: var(--quote-bg);
-      border-left: 3.5px solid var(--quote-bar);
+      border-left: 3.5px solid var(--cyan);
       border-radius: 8px 12px 12px 8px;
+      padding: 10px 12px;
+    }
+    .quote-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--cyan);
+      margin-bottom: 3px;
+    }
+    .bubble.mine .quote-label { color: #fff; }
+    .bubble.mine .quote-box {
+      background: rgba(255, 255, 255, 0.16);
+      border-left-color: #fff;
+    }
+    .quote-text {
+      margin: 0;
+      font-size: 13px;
+      font-style: italic;
+      line-height: 1.35;
     }
 
-    /* Compositor-only animations (zero repaint lag) */
-    @keyframes dotBlink {
-      0%, 100% { opacity: 0.35; transform: scale(0.92); }
-      50% { opacity: 1; transform: scale(1.18); }
+    .unlock-btn {
+      align-self: flex-start;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.24);
+      color: #fff;
     }
-    .unread-dot-pulse {
-      animation: dotBlink 1.8s ease-in-out infinite;
-    }
-
-    .bubble-glow-active {
-      box-shadow: 0 0 0 1.5px var(--mood-color, var(--accent)) !important;
-    }
-
-    @keyframes orbRecPulse {
-      0%, 100% { transform: scale(1); }
-      50% { transform: scale(1.07); }
-    }
-    .mic-orb-idle {
-      box-shadow: 0 4px 14px rgba(56, 141, 224, 0.34);
-    }
-    .mic-orb-rec {
-      animation: orbRecPulse 1.1s ease-in-out infinite;
-      background: linear-gradient(135deg, #F06C76, #C94652) !important;
-      color: #FFF !important;
+    .bubble.partner .unlock-btn {
+      background: linear-gradient(135deg, #5BB2FF, #338CE0);
     }
 
-    @keyframes eqDance {
-      0%, 100% { height: 5px; }
-      50% { height: 18px; }
+    /* ============================================================
+       5. TONE CAPSULE (1-Property GPU Progress Waveform)
+       ============================================================ */
+    .capsule {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 205px;
+      max-width: 100%;
+      padding: 6px 12px 6px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: var(--capsule-mine);
+      text-align: left;
+    }
+    .bubble.partner .capsule {
+      background: var(--capsule-bg);
+      border-color: var(--pill-border);
     }
 
-    @keyframes ringExpand {
-      0% { transform: scale(0.65); opacity: 0.9; }
-      100% { transform: scale(1.45); opacity: 0; }
+    .cap-play {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      color: var(--accent-dark);
     }
-    .connect-ring {
-      animation: ringExpand 1.3s ease-out infinite;
-    }
-
-    @keyframes heartFloat {
-      0% { transform: translate(-50%, 6px) scale(0.5); opacity: 0; }
-      28% { transform: translate(-50%, -14px) scale(1.22); opacity: 1; }
-      100% { transform: translate(-50%, -56px) scale(0.9); opacity: 0; }
-    }
-    .heart-burst {
-      animation: heartFloat 1.05s cubic-bezier(0.22, 1, 0.36, 1) forwards;
-    }
-
-    @keyframes msgEnter {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-    .msg-enter {
-      animation: msgEnter 0.22s ease-out;
+    .bubble.partner .cap-play {
+      background: rgba(78, 164, 246, 0.2);
+      color: var(--accent);
     }
 
-    @keyframes shakeX {
-      0%, 100% { transform: translateX(0); }
-      20%, 60% { transform: translateX(-8px); }
-      40%, 80% { transform: translateX(8px); }
+    .cap-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
     }
-    .shake-x {
-      animation: shakeX 0.36s ease-in-out;
+
+    .wave-wrap {
+      position: relative;
+      height: 18px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .wave-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .wave-layer span {
+      flex: 1;
+      min-width: 2px;
+      border-radius: 2px;
+    }
+    .wave-bg span { background: var(--wave-off-mine); }
+    .bubble.partner .wave-bg span { background: var(--wave-off); }
+    .wave-fg {
+      clip-path: inset(0 100% 0 0);
+      will-change: clip-path;
+    }
+    .wave-fg span { background: #FFFFFF; }
+
+    .cap-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1;
+      opacity: 0.92;
+    }
+    .cap-mood {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .cap-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+    .cap-time {
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      opacity: 0.88;
     }
 
-    /* Safe area insets for notched iPhones */
-    .safe-top {
-      padding-top: max(0.65rem, env(safe-area-inset-top));
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      font-size: 10px;
+      opacity: 0.82;
     }
-    .safe-bottom {
-      padding-bottom: max(0.75rem, env(safe-area-inset-bottom));
+
+    .side-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 4px;
+      flex-shrink: 0;
     }
-  </style>
-</head>
-<body class="antialiased select-none sm:select-auto">
+    .side-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .side-btn.saved { color: var(--accent); }
 
-  <!-- ==========================================================
-       SUBTLE MESSENGER DOODLE WALLPAPER (Lightweight Inline SVG)
-       ========================================================== -->
-  <svg class="doodle-wallpaper" aria-hidden="true">
-    <defs>
-      <pattern id="velour-doodles" width="220" height="220" patternUnits="userSpaceOnUse">
-        <g fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
-          <!-- Paper plane -->
-          <path d="M22 36l26-10-10 26-5-11-11-5z" />
-          <path d="M33 41l15-15" />
-          <!-- Heart -->
-          <path d="M104 42c-6-10-20-6-20 5 0 9 20 19 20 19s20-10 20-19c0-11-14-15-20-5z" />
-          <!-- Crescent moon -->
-          <path d="M174 26a15 15 0 1 0 17 22 12 12 0 1 1-17-22z" />
-          <!-- Music note -->
-          <path d="M56 108v-24l18-5v24" />
-          <circle cx="51" cy="109" r="5" />
-          <circle cx="69" cy="104" r="5" />
-          <!-- Cloud -->
-          <path d="M132 114h26a9 9 0 0 0 1-18 12 12 0 0 0-23-3 8 8 0 0 0-4 21z" />
-          <!-- Headphones -->
-          <path d="M24 176v-10a14 14 0 0 1 28 0v10" />
-          <rect x="20" y="174" width="7" height="12" rx="3" />
-          <rect x="49" y="174" width="7" height="12" rx="3" />
-          <!-- Tiny sound wave -->
-          <path d="M100 172v10M107 166v22M114 170v14M121 163v28M128 171v12" />
-          <!-- Sparkles -->
-          <path d="M180 144l2.5 6.5 6.5 2.5-6.5 2.5-2.5 6.5-2.5-6.5-6.5-2.5 6.5-2.5z" />
-          <path d="M150 70l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" />
-          <!-- Chat bubble -->
-          <path d="M168 188h22a8 8 0 0 0 8-8v-8a8 8 0 0 0-8-8h-22a8 8 0 0 0-8 8v8c0 2.5 1.1 4.8 3 6.2L160 194l8-6z" />
-          <!-- Small dot accents -->
-          <circle cx="80" cy="64" r="1.5" fill="currentColor" stroke="none" />
-          <circle cx="198" cy="96" r="1.5" fill="currentColor" stroke="none" />
-          <circle cx="88" cy="146" r="1.5" fill="currentColor" stroke="none" />
-        </g>
-      </pattern>
-    </defs>
-    <rect width="100%" height="100%" fill="url(#velour-doodles)" />
-  </svg>
+    /* ============================================================
+       6. COMPOSER, RECORDING BAR & VOICE MOOD STUDIO
+       ============================================================ */
+    .footer {
+      flex-shrink: 0;
+      padding: 6px 12px max(10px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
 
-  <!-- ==========================================================
-       APP SHELL (100dvh prevents mobile keyboard clipping)
-       ========================================================== -->
-  <div class="dvh-shell overflow-hidden">
+    .studio {
+      background: var(--surface);
+      border: 1px solid var(--pill-border);
+      border-radius: 22px;
+      padding: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .studio-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .studio-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(78, 164, 246, 0.16);
+      color: var(--accent);
+    }
+    .studio-dur {
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      margin-left: 6px;
+    }
+    .compare-toggle {
+      display: inline-flex;
+      background: var(--capsule-bg);
+      border: 1px solid var(--pill-border);
+      border-radius: 999px;
+      padding: 2px;
+    }
+    .compare-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .compare-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .studio-player {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--capsule-bg);
+      border: 1px solid var(--pill-border);
+      border-radius: 16px;
+      padding: 8px 10px;
+    }
+    .studio-play {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #5BB2FF, #338CE0);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .studio-del {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(240, 108, 118, 0.14);
+      color: var(--danger);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
 
-    <!-- ========================================================
-         SCREEN 1: SANCTUARY PAIRING (Create / Join Code)
-         ======================================================== -->
-    <section id="pairing-screen" class="w-full h-full flex flex-col overflow-y-auto px-4 sm:px-6 safe-top safe-bottom">
-      <!-- Top Bar -->
-      <header class="w-full max-w-4xl mx-auto flex items-center justify-between gap-3 mb-5 shrink-0">
-        <div class="tg-pill flex items-center gap-2.5 pl-1.5 pr-4 py-1.5 rounded-full">
-          <div class="w-9 h-9 rounded-full flex items-center justify-center shadow-sm" style="background: linear-gradient(135deg, #5BB2FF, #338CE0); color: #FFFFFF;">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M4 6l8 12L20 6"/>
-              <circle cx="12" cy="19.5" r="1.2" fill="currentColor" stroke="none"/>
-            </svg>
-          </div>
-          <div class="font-sans font-semibold text-base tracking-wide leading-none" style="color: var(--text-primary);">Velour</div>
-        </div>
+    .mood-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .mood-row::-webkit-scrollbar { display: none; }
+    .mood-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--capsule-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--text-2);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .mood-chip .cap-dot { width: 7px; height: 7px; }
 
-        <div class="tg-pill flex items-center gap-1 p-1 rounded-full">
-          <button type="button" onclick="toggleSoundFx()" class="sound-toggle-btn p-2.5 rounded-full transition hover:bg-white/10 active:scale-95" style="color: var(--text-primary);" title="Toggle Chimes" aria-label="Toggle Chimes">
-            <svg class="w-4 h-4 sound-on-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-              <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
-              <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
-            </svg>
-            <svg class="w-4 h-4 sound-off-icon hidden" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-              <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
-              <line x1="23" y1="9" x2="17" y2="15"></line>
-              <line x1="17" y1="9" x2="23" y2="15"></line>
-            </svg>
-          </button>
+    .lock-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 16px;
+      border-color: rgba(84, 199, 236, 0.45);
+    }
+    .lock-row span { font-size: 11px; font-weight: 600; color: var(--cyan); white-space: nowrap; }
+    .lock-row input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      font-size: 13px;
+    }
 
-          <button type="button" onclick="toggleTheme()" class="p-2.5 rounded-full transition hover:bg-white/10 active:scale-95" style="color: var(--accent);" title="Switch Theme" aria-label="Switch Theme">
-            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
-              <circle cx="12" cy="12" r="4"></circle>
-              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l1.41 1.41M19.07 4.93l1.41-1.41"></path>
-            </svg>
-          </button>
-        </div>
-      </header>
+    .rec-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px 8px 14px;
+      border-radius: 999px;
+      border-color: rgba(240, 108, 118, 0.5);
+    }
+    .rec-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--danger);
+      flex-shrink: 0;
+    }
+    .eq-bars {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 18px;
+    }
+    .eq-bars span {
+      width: 3px;
+      height: 14px;
+      border-radius: 2px;
+      background: var(--danger);
+      transform-origin: center;
+      animation: eqScale 0.7s ease-in-out infinite alternate;
+    }
+    .eq-bars span:nth-child(2) { animation-delay: 0.15s; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes eqScale {
+      from { transform: scaleY(0.32); }
+      to { transform: scaleY(1); }
+    }
+    .rec-label {
+      flex: 1;
+      min-width: 0;
+      font-size: 12px;
+      color: var(--text-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rec-timer {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      margin-right: 2px;
+    }
+    .rec-cancel {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--pill-border);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .rec-done {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
 
-      <!-- Minimal Pairing Layout -->
-      <div class="w-full max-w-4xl mx-auto my-auto grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-10 items-center pb-4">
-        <div class="lg:col-span-6 text-center lg:text-left space-y-2">
-          <h1 class="font-serif text-4xl sm:text-5xl font-medium leading-[1.08] tracking-tight">
-            Read their words.
-            <span class="italic block sm:inline" style="color: var(--accent);">Hear their tone.</span>
-          </h1>
-        </div>
-
-        <div class="lg:col-span-6 w-full max-w-md mx-auto">
-          <div class="surface-card rounded-3xl p-5 sm:p-6 space-y-5">
-            <!-- Create / Join Tabs -->
-            <div class="grid grid-cols-2 p-1 rounded-2xl border" style="border-color: var(--border-subtle); background: var(--capsule-bg);">
-              <button type="button" id="tab-create" onclick="switchPairingTab('create')" class="py-2.5 px-3 rounded-xl text-xs font-medium tracking-wide transition-colors">
-                Create
-              </button>
-              <button type="button" id="tab-join" onclick="switchPairingTab('join')" class="py-2.5 px-3 rounded-xl text-xs font-medium tracking-wide transition-colors">
-                Join
-              </button>
-            </div>
-
-            <!-- CREATE PANEL -->
-            <div id="panel-create" class="space-y-4">
-              <div class="text-center">
-                <div class="flex items-center justify-center gap-3">
-                  <span id="generated-code" class="font-serif text-4xl tracking-[0.14em] font-semibold" style="color: var(--accent);">VEL-8492</span>
-                  <button type="button" onclick="regenerateCode()" class="p-2 rounded-full border transition active:scale-90" style="border-color: var(--border-subtle); color: var(--text-muted);" title="New code" aria-label="Generate new code">
-                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                      <path d="M21 12a9 9 0 1 1-2.64-6.36"></path>
-                      <polyline points="21 3 21 9 15 9"></polyline>
-                    </svg>
-                  </button>
-                </div>
-              </div>
-
-              <!-- Deterministic Inline SVG QR Matrix -->
-              <div class="flex justify-center">
-                <div class="p-3 rounded-2xl border" style="background: var(--qr-bg); border-color: var(--border-gold);">
-                  <div id="qr-container" class="w-36 h-36 flex items-center justify-center"></div>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-2 gap-2.5">
-                <button type="button" onclick="copyInviteCode()" class="py-2.5 px-3 rounded-2xl border text-xs font-medium flex items-center justify-center gap-2 transition active:scale-[0.98]" style="border-color: var(--border-subtle); background: var(--bg-elevated); color: var(--text-primary);">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                    <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                  </svg>
-                  Copy
-                </button>
-                <button type="button" onclick="copyInviteLink()" class="py-2.5 px-3 rounded-2xl border text-xs font-medium flex items-center justify-center gap-2 transition active:scale-[0.98]" style="border-color: var(--border-subtle); background: var(--bg-elevated); color: var(--text-primary);">
-                  <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
-                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
-                  </svg>
-                  Link
-                </button>
-              </div>
-
-              <button type="button" onclick="connectSanctuary(document.getElementById('generated-code').textContent)" class="w-full py-3.5 px-5 rounded-2xl text-sm font-semibold tracking-wide transition active:scale-[0.98] flex items-center justify-center gap-2" style="background: linear-gradient(135deg, var(--accent), var(--accent-soft)); color: var(--accent-ink);">
-                <span>Enter Chat</span>
-                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="5" y1="12" x2="19" y2="12"></line>
-                  <polyline points="12 5 19 12 12 19"></polyline>
-                </svg>
-              </button>
-            </div>
-
-            <!-- JOIN PANEL -->
-            <div id="panel-join" class="hidden space-y-4">
-              <div class="space-y-2.5">
-                <input id="join-code-input" type="text" maxlength="8" placeholder="VEL-8492"
+    .composer {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .composer-pill {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      padding: 5px 6px;
+      border-radius: 26px;
+    }
+    .comp-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .comp-icon.active { color: var(--cyan); }
+    .chat-input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      resize: none;
+      background: transparent;
+      font-size: 15px;
+      line-height: 1.38;
+      padding: 7px 4px;
+      max-height: 110px;
+      overf
