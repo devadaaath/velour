@@ -1,0 +1,2131 @@
+
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#151E27" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <title>Velour</title>
+  <!-- Zero external scripts or fonts: instant load even on slow 4G -->
+  <style>
+    /* ============================================================
+       1. THEME TOKENS (Dark Slate Default + Light Sky Option)
+       ============================================================ */
+    :root {
+      --bg: #151E27;
+      --bg-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180' fill='none' stroke='%2391AFCC' stroke-opacity='0.09' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 30l22-8-8 22-4-10-10-4z'/%3E%3Cpath d='M92 34c-5-8-16-5-16 4 0 7 16 15 16 15s16-8 16-15c0-9-11-12-16-4z'/%3E%3Cpath d='M146 22a12 12 0 1 0 14 18 10 10 0 1 1-14-18z'/%3E%3Cpath d='M44 96v-20l15-4v20'/%3E%3Ccircle cx='40' cy='97' r='4'/%3E%3Ccircle cx='55' cy='93' r='4'/%3E%3Cpath d='M110 98h22a7 7 0 0 0 1-14 10 10 0 0 0-19-2 6 6 0 0 0-4 16z'/%3E%3Cpath d='M22 150v-8a11 11 0 0 1 22 0v8'/%3E%3Crect x='19' y='148' width='6' height='10' rx='3'/%3E%3Crect x='41' y='148' width='6' height='10' rx='3'/%3E%3Cpath d='M86 145v10M93 139v22M100 143v14M107 137v26M114 144v12'/%3E%3Cpath d='M150 124l2 5 5 2-5 2-2 5-2-5-5-2 5-2z'/%3E%3C/svg%3E");
+      --surface: #1E2936;
+      --elevated: #263445;
+      --pill-bg: #202C3A;
+      --pill-border: rgba(255, 255, 255, 0.08);
+      --bubble-partner: #212D3B;
+      --bubble-mine-1: #4AA1F0;
+      --bubble-mine-2: #358BE0;
+      --text: #F2F6FA;
+      --text-2: #B4C3D3;
+      --muted: #7F93A8;
+      --accent: #4EA4F6;
+      --accent-dark: #2B7EC9;
+      --rose: #F09BB8;
+      --danger: #F06C76;
+      --cyan: #54C7EC;
+      --capsule-bg: rgba(12, 19, 26, 0.5);
+      --capsule-mine: rgba(255, 255, 255, 0.2);
+      --wave-off: rgba(180, 195, 211, 0.3);
+      --wave-off-mine: rgba(255, 255, 255, 0.38);
+      --quote-bg: rgba(78, 164, 246, 0.14);
+      --date-bg: rgba(20, 30, 40, 0.85);
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.22);
+    }
+
+    html[data-theme="light"] {
+      --bg: #DCE8F2;
+      --bg-tile: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180' fill='none' stroke='%2322486C' stroke-opacity='0.09' stroke-width='1.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 30l22-8-8 22-4-10-10-4z'/%3E%3Cpath d='M92 34c-5-8-16-5-16 4 0 7 16 15 16 15s16-8 16-15c0-9-11-12-16-4z'/%3E%3Cpath d='M146 22a12 12 0 1 0 14 18 10 10 0 1 1-14-18z'/%3E%3Cpath d='M44 96v-20l15-4v20'/%3E%3Ccircle cx='40' cy='97' r='4'/%3E%3Ccircle cx='55' cy='93' r='4'/%3E%3Cpath d='M110 98h22a7 7 0 0 0 1-14 10 10 0 0 0-19-2 6 6 0 0 0-4 16z'/%3E%3Cpath d='M22 150v-8a11 11 0 0 1 22 0v8'/%3E%3Crect x='19' y='148' width='6' height='10' rx='3'/%3E%3Crect x='41' y='148' width='6' height='10' rx='3'/%3E%3Cpath d='M86 145v10M93 139v22M100 143v14M107 137v26M114 144v12'/%3E%3Cpath d='M150 124l2 5 5 2-5 2-2 5-2-5-5-2 5-2z'/%3E%3C/svg%3E");
+      --surface: #FFFFFF;
+      --elevated: #EFF4F9;
+      --pill-bg: #FFFFFF;
+      --pill-border: rgba(25, 55, 85, 0.12);
+      --bubble-partner: #FFFFFF;
+      --text: #142230;
+      --text-2: #3F556B;
+      --muted: #6C8299;
+      --accent: #2B82D9;
+      --accent-dark: #1E63AC;
+      --rose: #D65F89;
+      --danger: #D94857;
+      --cyan: #1A94C4;
+      --capsule-bg: rgba(220, 232, 244, 0.72);
+      --capsule-mine: rgba(255, 255, 255, 0.24);
+      --wave-off: rgba(40, 68, 96, 0.26);
+      --wave-off-mine: rgba(255, 255, 255, 0.4);
+      --quote-bg: rgba(43, 130, 217, 0.1);
+      --date-bg: rgba(28, 48, 68, 0.65);
+      --shadow: 0 2px 10px rgba(20, 40, 65, 0.1);
+    }
+
+    /* ============================================================
+       2. RESET & BASE LAYOUT (Zero Blur, Zero Repaint Loops)
+       ============================================================ */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background-color: var(--bg);
+      background-image: var(--bg-tile);
+      background-size: 180px 180px;
+      color: var(--text);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans Malayalam", sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    button {
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+      touch-action: manipulation;
+    }
+
+    button:active {
+      transform: scale(0.94);
+    }
+
+    .hidden { display: none !important; }
+
+    .app {
+      width: 100%;
+      max-width: 720px;
+      height: 100vh;
+      height: 100dvh;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    .pill {
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      box-shadow: var(--shadow);
+    }
+
+    /* ============================================================
+       3. HEADER & NAV TABS
+       ============================================================ */
+    .header {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: max(10px, env(safe-area-inset-top)) 12px 6px;
+    }
+
+    .icon-btn {
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .header-center {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 5px 14px 5px 6px;
+      border-radius: 999px;
+      text-align: left;
+    }
+
+    .avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #5BB2FF, #338CE0);
+      color: #fff;
+      font-weight: 700;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .header-meta { min-width: 0; flex: 1; }
+    .header-title {
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.2;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .header-sub {
+      font-size: 11px;
+      color: var(--muted);
+      line-height: 1.2;
+      margin-top: 2px;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .status-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #6FD19D;
+      flex-shrink: 0;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      padding: 3px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+    .header-actions .icon-btn {
+      width: 34px;
+      height: 34px;
+    }
+
+    .nav-bar {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 2px 12px 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+    }
+    .nav-bar::-webkit-scrollbar { display: none; }
+
+    .nav-tab {
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      background: var(--pill-bg);
+      color: var(--text-2);
+      border: 1px solid var(--pill-border);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .nav-tab.active {
+      background: rgba(78, 164, 246, 0.22);
+      color: var(--text);
+      border-color: rgba(78, 164, 246, 0.55);
+    }
+    .badge {
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 10px;
+      font-weight: 600;
+      background: rgba(78, 164, 246, 0.2);
+      color: var(--accent);
+    }
+
+    /* ============================================================
+       4. MESSAGE LIST & BUBBLES (Smooth 60fps Android Scroll)
+       ============================================================ */
+    .messages {
+      flex: 1;
+      overflow-y: auto;
+      -webkit-overflow-scrolling: touch;
+      overscroll-behavior-y: contain;
+      padding: 10px 12px 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .date-chip {
+      align-self: center;
+      padding: 4px 12px;
+      border-radius: 999px;
+      background: var(--date-bg);
+      color: #F2F6FA;
+      font-size: 11px;
+      font-weight: 500;
+      margin-bottom: 2px;
+    }
+
+    .empty-state {
+      margin: auto;
+      text-align: center;
+      max-width: 280px;
+      padding: 20px;
+      border-radius: 22px;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+    }
+    .empty-state h2 {
+      margin: 8px 0 6px;
+      font-size: 16px;
+      font-weight: 600;
+    }
+    .empty-state p {
+      margin: 0;
+      font-size: 12.5px;
+      color: var(--muted);
+      line-height: 1.45;
+    }
+
+    .msg-row {
+      display: flex;
+      align-items: flex-end;
+      gap: 6px;
+      width: 100%;
+    }
+    .msg-row.mine { justify-content: flex-end; }
+    .msg-row.partner { justify-content: flex-start; }
+
+    .bubble {
+      position: relative;
+      max-width: 84%;
+      border-radius: 18px;
+      padding: 10px 12px 8px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      word-break: break-word;
+    }
+    .bubble.mine {
+      background: linear-gradient(135deg, var(--bubble-mine-1), var(--bubble-mine-2));
+      color: #FFFFFF;
+      border-bottom-right-radius: 5px;
+      box-shadow: 0 2px 6px rgba(18, 72, 132, 0.25);
+    }
+    .bubble.partner {
+      background: var(--bubble-partner);
+      border: 1px solid var(--pill-border);
+      color: var(--text);
+      border-bottom-left-radius: 5px;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.16);
+    }
+
+    .msg-text {
+      margin: 0;
+      font-size: 14.5px;
+      line-height: 1.45;
+      white-space: pre-wrap;
+    }
+
+    .quote-box {
+      background: var(--quote-bg);
+      border-left: 3.5px solid var(--cyan);
+      border-radius: 8px 12px 12px 8px;
+      padding: 10px 12px;
+    }
+    .quote-label {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--cyan);
+      margin-bottom: 3px;
+    }
+    .bubble.mine .quote-label { color: #fff; }
+    .bubble.mine .quote-box {
+      background: rgba(255, 255, 255, 0.16);
+      border-left-color: #fff;
+    }
+    .quote-text {
+      margin: 0;
+      font-size: 13px;
+      font-style: italic;
+      line-height: 1.35;
+    }
+
+    .unlock-btn {
+      align-self: flex-start;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.24);
+      color: #fff;
+    }
+    .bubble.partner .unlock-btn {
+      background: linear-gradient(135deg, #5BB2FF, #338CE0);
+    }
+
+    /* ============================================================
+       5. TONE CAPSULE (1-Property GPU Progress Waveform)
+       ============================================================ */
+    .capsule {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 205px;
+      max-width: 100%;
+      padding: 6px 12px 6px 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      background: var(--capsule-mine);
+      text-align: left;
+    }
+    .bubble.partner .capsule {
+      background: var(--capsule-bg);
+      border-color: var(--pill-border);
+    }
+
+    .cap-play {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background: #FFFFFF;
+      color: var(--accent-dark);
+    }
+    .bubble.partner .cap-play {
+      background: rgba(78, 164, 246, 0.2);
+      color: var(--accent);
+    }
+
+    .cap-body {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .wave-wrap {
+      position: relative;
+      height: 18px;
+      width: 100%;
+      overflow: hidden;
+    }
+    .wave-layer {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      gap: 2px;
+    }
+    .wave-layer span {
+      flex: 1;
+      min-width: 2px;
+      border-radius: 2px;
+    }
+    .wave-bg span { background: var(--wave-off-mine); }
+    .bubble.partner .wave-bg span { background: var(--wave-off); }
+    .wave-fg {
+      clip-path: inset(0 100% 0 0);
+      will-change: clip-path;
+    }
+    .wave-fg span { background: #FFFFFF; }
+
+    .cap-info {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 10px;
+      font-weight: 600;
+      line-height: 1;
+      opacity: 0.92;
+    }
+    .cap-mood {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .cap-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+    }
+    .cap-time {
+      font-variant-numeric: tabular-nums;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      opacity: 0.88;
+    }
+
+    .msg-meta {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 6px;
+      font-size: 10px;
+      opacity: 0.82;
+    }
+
+    .side-actions {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      margin-bottom: 4px;
+      flex-shrink: 0;
+    }
+    .side-btn {
+      width: 28px;
+      height: 28px;
+      border-radius: 50%;
+      background: var(--pill-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .side-btn.saved { color: var(--accent); }
+
+    /* ============================================================
+       6. COMPOSER, RECORDING BAR & VOICE MOOD STUDIO
+       ============================================================ */
+    .footer {
+      flex-shrink: 0;
+      padding: 6px 12px max(10px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .studio {
+      background: var(--surface);
+      border: 1px solid var(--pill-border);
+      border-radius: 22px;
+      padding: 12px;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.28);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .studio-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .studio-badge {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(78, 164, 246, 0.16);
+      color: var(--accent);
+    }
+    .studio-dur {
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      color: var(--text-2);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      margin-left: 6px;
+    }
+    .compare-toggle {
+      display: inline-flex;
+      background: var(--capsule-bg);
+      border: 1px solid var(--pill-border);
+      border-radius: 999px;
+      padding: 2px;
+    }
+    .compare-btn {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .compare-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+    .studio-player {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--capsule-bg);
+      border: 1px solid var(--pill-border);
+      border-radius: 16px;
+      padding: 8px 10px;
+    }
+    .studio-play {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #5BB2FF, #338CE0);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .studio-del {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: rgba(240, 108, 118, 0.14);
+      color: var(--danger);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .mood-row {
+      display: flex;
+      gap: 6px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding-bottom: 2px;
+    }
+    .mood-row::-webkit-scrollbar { display: none; }
+    .mood-chip {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--capsule-bg);
+      border: 1px solid var(--pill-border);
+      color: var(--text-2);
+      white-space: nowrap;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .mood-chip .cap-dot { width: 7px; height: 7px; }
+
+    .lock-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px;
+      border-radius: 16px;
+      border-color: rgba(84, 199, 236, 0.45);
+    }
+    .lock-row span { font-size: 11px; font-weight: 600; color: var(--cyan); white-space: nowrap; }
+    .lock-row input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      background: transparent;
+      font-size: 13px;
+    }
+
+    .rec-bar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px 8px 14px;
+      border-radius: 999px;
+      border-color: rgba(240, 108, 118, 0.5);
+    }
+    .rec-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--danger);
+      flex-shrink: 0;
+    }
+    .eq-bars {
+      display: flex;
+      align-items: center;
+      gap: 3px;
+      height: 18px;
+    }
+    .eq-bars span {
+      width: 3px;
+      height: 14px;
+      border-radius: 2px;
+      background: var(--danger);
+      transform-origin: center;
+      animation: eqScale 0.7s ease-in-out infinite alternate;
+    }
+    .eq-bars span:nth-child(2) { animation-delay: 0.15s; }
+    .eq-bars span:nth-child(3) { animation-delay: 0.3s; }
+    @keyframes eqScale {
+      from { transform: scaleY(0.32); }
+      to { transform: scaleY(1); }
+    }
+    .rec-label {
+      flex: 1;
+      min-width: 0;
+      font-size: 12px;
+      color: var(--text-2);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .rec-timer {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12px;
+      font-variant-numeric: tabular-nums;
+      margin-right: 2px;
+    }
+    .rec-cancel {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      border: 1px solid var(--pill-border);
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .rec-done {
+      padding: 7px 14px;
+      border-radius: 999px;
+      background: var(--danger);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      flex-shrink: 0;
+    }
+
+    .composer {
+      display: flex;
+      align-items: flex-end;
+      gap: 8px;
+    }
+    .composer-pill {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: flex-end;
+      gap: 4px;
+      padding: 5px 6px;
+      border-radius: 26px;
+    }
+    .comp-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .comp-icon.active { color: var(--cyan); }
+    .chat-input {
+      flex: 1;
+      min-width: 0;
+      border: 0;
+      outline: 0;
+      resize: none;
+      background: transparent;
+      font-size: 15px;
+      line-height: 1.38;
+      padding: 7px 4px;
+      max-height: 110px;
+      overflow-y: auto;
+    }
+    .fab-btn {
+      width: 48px;
+      height: 48px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, #5BB2FF, #338CE0);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 12px rgba(48, 132, 224, 0.35);
+    }
+
+    /* ============================================================
+       7. MODALS, PIN PAD & TOAST
+       ============================================================ */
+    .overlay {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(10, 16, 22, 0.86);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal {
+      width: 100%;
+      max-width: 380px;
+      background: var(--surface);
+      border: 1px solid var(--pill-border);
+      border-radius: 24px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      max-height: 88dvh;
+      overflow-y: auto;
+    }
+    .modal-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .modal-head h3 { margin: 0; font-size: 18px; font-weight: 600; }
+    .field-label {
+      display: block;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .row {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .text-field {
+      flex: 1;
+      min-width: 0;
+      padding: 10px 12px;
+      border-radius: 12px;
+      border: 1px solid var(--pill-border);
+      background: var(--capsule-bg);
+      font-size: 14px;
+      outline: 0;
+    }
+    .btn-primary {
+      padding: 10px 16px;
+      border-radius: 12px;
+      background: var(--accent);
+      color: #fff;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .btn-ghost {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--pill-border);
+      background: var(--capsule-bg);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+    }
+    .btn-danger {
+      padding: 10px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(240, 108, 118, 0.4);
+      background: rgba(240, 108, 118, 0.12);
+      color: var(--danger);
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .setting-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 12px;
+      border-radius: 14px;
+      border: 1px solid var(--pill-border);
+      background: var(--capsule-bg);
+      font-size: 13px;
+    }
+    .notice-pill {
+      font-size: 11.5px;
+      line-height: 1.4;
+      color: var(--text-2);
+      background: var(--quote-bg);
+      border-left: 3px solid var(--cyan);
+      border-radius: 8px 12px 12px 8px;
+      padding: 10px 12px;
+    }
+
+    .pin-box {
+      width: 100%;
+      max-width: 280px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .pin-dots {
+      display: flex;
+      justify-content: center;
+      gap: 14px;
+    }
+    .pin-dot {
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(255, 255, 255, 0.4);
+    }
+    .pin-dot.filled {
+      background: #5BB2FF;
+      border-color: #5BB2FF;
+    }
+    .pin-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+    }
+    .pin-key {
+      height: 54px;
+      border-radius: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+      font-size: 20px;
+      font-weight: 500;
+    }
+    .pin-key.muted { font-size: 12px; color: rgba(255, 255, 255, 0.7); background: rgba(255, 255, 255, 0.05); }
+
+    .toast {
+      position: fixed;
+      top: 66px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 200;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: #101821;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #F2F6FA;
+      font-size: 12px;
+      font-weight: 500;
+      white-space: nowrap;
+      pointer-events: none;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.35);
+    }
+    .toast.err { color: #FF9EA6; border-color: rgba(240, 108, 118, 0.5); }
+  </style>
+</head>
+<body>
+  <div class="app">
+
+    <!-- FLOATING HEADER -->
+    <header class="header">
+      <button type="button" id="btn-open-settings" class="pill header-center" aria-label="Open Settings">
+        <div id="avatar-letter" class="avatar">V</div>
+        <div class="header-meta">
+          <div id="chat-title" class="header-title">Velour Notes</div>
+          <div class="header-sub">
+            <span id="status-dot" class="status-dot"></span>
+            <span id="status-text">Local Mode • Ready</span>
+          </div>
+        </div>
+      </button>
+
+      <div class="pill header-actions">
+        <button type="button" id="btn-theme" class="icon-btn" title="Theme" aria-label="Switch Theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l1.41-1.41M19.07 4.93l1.41-1.41"></path>
+          </svg>
+        </button>
+        <button type="button" id="btn-lock" class="icon-btn" title="Lock" aria-label="Lock App">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+            <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+          </svg>
+        </button>
+        <button type="button" id="btn-menu" class="icon-btn" title="Settings" aria-label="Settings">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="5" r="1"></circle>
+            <circle cx="12" cy="12" r="1"></circle>
+            <circle cx="12" cy="19" r="1"></circle>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- FILTER PILLS -->
+    <nav class="nav-bar" aria-label="Views">
+      <button type="button" class="nav-tab active" data-view="chat">Chat</button>
+      <button type="button" class="nav-tab" data-view="saved">Saved <span id="count-saved" class="badge">0</span></button>
+      <button type="button" class="nav-tab" data-view="locked">Locked <span id="count-locked" class="badge">0</span></button>
+    </nav>
+
+    <!-- MESSAGES SCROLL AREA -->
+    <main id="messages" class="messages"></main>
+
+    <!-- BOTTOM COMPOSER + STUDIO -->
+    <footer class="footer">
+
+      <!-- VOICE MOOD STUDIO (Appears right after recording real audio) -->
+      <section id="studio" class="studio hidden">
+        <div class="studio-top">
+          <div>
+            <span id="studio-badge" class="studio-badge">Real Voice</span>
+            <span id="studio-dur" class="studio-dur">0:00</span>
+          </div>
+          <div class="compare-toggle">
+            <button type="button" id="cmp-orig" class="compare-btn">Original</button>
+            <button type="button" id="cmp-tuned" class="compare-btn active">Tuned</button>
+          </div>
+        </div>
+
+        <div class="studio-player">
+          <button type="button" id="studio-play-btn" class="studio-play" aria-label="Preview Voice">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>
+          </button>
+          <div id="studio-wave" class="wave-wrap" style="flex:1;height:26px;"></div>
+          <button type="button" id="studio-discard-btn" class="studio-del" title="Discard" aria-label="Discard Draft">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><polyline points="3 6 5 6 21 6"></polyline><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"></path></svg>
+          </button>
+        </div>
+
+        <div id="mood-row" class="mood-row"></div>
+      </section>
+
+      <!-- TIME-LOCK HINT INPUT -->
+      <div id="lock-row" class="pill lock-row hidden">
+        <span>Open when</span>
+        <input id="lock-hint" type="text" maxlength="60" placeholder="you miss me..." />
+        <button type="button" id="lock-cancel" style="color:var(--muted);padding:0 4px;" aria-label="Cancel Lock">✕</button>
+      </div>
+
+      <!-- ACTIVE RECORDING STRIP -->
+      <div id="rec-bar" class="pill rec-bar hidden">
+        <span class="rec-dot"></span>
+        <div class="eq-bars"><span></span><span></span><span></span></div>
+        <span id="rec-label" class="rec-label">Tap Allow if asked…</span>
+        <span id="rec-timer" class="rec-timer">0:00</span>
+        <button type="button" id="rec-cancel" class="rec-cancel" aria-label="Cancel Recording">✕</button>
+        <button type="button" id="rec-done" class="rec-done">Done</button>
+      </div>
+
+      <!-- Hidden file picker fallback for any audio clip -->
+      <input id="file-input" type="file" accept="audio/*" class="hidden" />
+
+      <!-- MESSAGE PILL + MIC / SEND FAB -->
+      <div id="composer" class="composer">
+        <div class="pill composer-pill">
+          <button type="button" id="btn-timelock" class="comp-icon" title="Time-Lock Note" aria-label="Toggle Time-Lock">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"></path>
+              <polyline points="22,6 12,13 2,6"></polyline>
+            </svg>
+          </button>
+
+          <textarea id="chat-input" class="chat-input" rows="1" placeholder="Message"></textarea>
+
+          <button type="button" id="btn-attach" class="comp-icon" title="Attach Audio" aria-label="Attach Audio Clip">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21.44 11.05l-9.19 9.19a6 6 0 0 1-8.49-8.49l9.19-9.19a4 4 0 0 1 5.66 5.66l-9.2 9.19a2 2 0 0 1-2.83-2.83l8.49-8.48"></path>
+            </svg>
+          </button>
+        </div>
+
+        <button type="button" id="btn-mic" class="fab-btn" title="Record Voice" aria-label="Record Voice">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" y1="19" x2="12" y2="23"></line>
+            <line x1="8" y1="23" x2="16" y2="23"></line>
+          </svg>
+        </button>
+
+        <button type="button" id="btn-send" class="fab-btn hidden" title="Send" aria-label="Send Message">
+          <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" style="margin-left:1px">
+            <line x1="22" y1="2" x2="11" y2="13"></line>
+            <polygon points="22 2 15 22 11 13 2 9 22 2"></polygon>
+          </svg>
+        </button>
+      </div>
+    </footer>
+  </div>
+
+  <!-- SETTINGS MODAL -->
+  <div id="settings-overlay" class="overlay hidden">
+    <div class="modal">
+      <div class="modal-head">
+        <h3>Settings</h3>
+        <button type="button" id="btn-close-settings" class="btn-ghost" style="padding:6px 10px;">✕</button>
+      </div>
+
+      <div class="notice-pill">
+        <strong>Saved on this phone.</strong> Voice notes are real and stay saved even after refreshing. Ready to connect 2 phones live via free Supabase next!
+      </div>
+
+      <div>
+        <label class="field-label" for="input-title">Chat Name</label>
+        <div class="row">
+          <input id="input-title" class="text-field" maxlength="24" placeholder="Velour Notes" />
+          <button type="button" id="btn-save-title" class="btn-primary">Save</button>
+        </div>
+      </div>
+
+      <div>
+        <label class="field-label" for="input-pin">App Lock PIN (4 digits)</label>
+        <div class="row">
+          <input id="input-pin" class="text-field" maxlength="4" inputmode="numeric" placeholder="1234" />
+          <button type="button" id="btn-save-pin" class="btn-primary">Set</button>
+        </div>
+      </div>
+
+      <div class="setting-item">
+        <span>Theme</span>
+        <button type="button" id="btn-modal-theme" class="btn-ghost" style="padding:6px 12px;">Switch</button>
+      </div>
+
+      <button type="button" id="btn-clear-all" class="btn-danger">Clear All Messages</button>
+    </div>
+  </div>
+
+  <!-- PIN LOCK OVERLAY -->
+  <div id="pin-overlay" class="overlay hidden" style="background:rgba(12,18,25,0.98);">
+    <div class="pin-box">
+      <div>
+        <h2 style="margin:0;color:#F2F6FA;font-size:22px;">Locked</h2>
+        <p id="pin-hint" style="margin:6px 0 0;font-size:12px;color:rgba(242,246,250,0.6);">Enter 4-digit PIN</p>
+      </div>
+      <div id="pin-dots" class="pin-dots">
+        <span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span><span class="pin-dot"></span>
+      </div>
+      <div id="pin-grid" class="pin-grid">
+        <button type="button" class="pin-key" data-k="1">1</button>
+        <button type="button" class="pin-key" data-k="2">2</button>
+        <button type="button" class="pin-key" data-k="3">3</button>
+        <button type="button" class="pin-key" data-k="4">4</button>
+        <button type="button" class="pin-key" data-k="5">5</button>
+        <button type="button" class="pin-key" data-k="6">6</button>
+        <button type="button" class="pin-key" data-k="7">7</button>
+        <button type="button" class="pin-key" data-k="8">8</button>
+        <button type="button" class="pin-key" data-k="9">9</button>
+        <button type="button" class="pin-key muted" data-k="clr">CLR</button>
+        <button type="button" class="pin-key" data-k="0">0</button>
+        <button type="button" class="pin-key muted" data-k="del">⌫</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toast" class="toast hidden"></div>
+
+  <script>
+    'use strict';
+
+    /* ============================================================
+       1. VOICE MOODS (Zero-Lag Hardware Pitch + Optional Light EQ)
+       ============================================================ */
+    const MOODS = [
+      { id: 'raw',     name: 'Clean',   color: '#4EA4F6', rate: 1.00, filter: 'highpass', freq: 85,   gain: 0, delay: 0.00 },
+      { id: 'cute',    name: 'Cute',    color: '#F09BB8', rate: 1.24, filter: 'lowshelf', freq: 260,  gain: 2, delay: 0.00 },
+      { id: 'deep',    name: 'Deep',    color: '#8FA6FF', rate: 0.80, filter: 'lowshelf', freq: 190,  gain: 5, delay: 0.00 },
+      { id: 'whisper', name: 'Whisper', color: '#7ED6C2', rate: 0.96, filter: 'highpass', freq: 380,  gain: 0, delay: 0.14 },
+      { id: 'vinyl',   name: 'Vinyl',   color: '#E7B973', rate: 0.94, filter: 'bandpass', freq: 1080, gain: 0, delay: 0.06 },
+      { id: 'mini',    name: 'Mini',    color: '#C69BFF', rate: 1.40, filter: 'highpass', freq: 260,  gain: 0, delay: 0.00 }
+    ];
+
+    const STORE_KEY = 'velour_v3_meta';
+    const DB_NAME = 'velour_clips_v3';
+    const DB_STORE = 'clips';
+
+    const $ = id => document.getElementById(id);
+    const getMood = id => MOODS.find(m => m.id === id) || MOODS[0];
+
+    function esc(s) {
+      return String(s == null ? '' : s)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function fmtTime(sec) {
+      const s = Math.max(0, Math.floor(sec || 0));
+      return Math.floor(s / 60) + ':' + (s % 60 < 10 ? '0' : '') + (s % 60);
+    }
+
+    function nowClock() {
+      return new Date().toLocaleTimeString([], { hour: 'numeric', minute: '2-digit' });
+    }
+
+    function makePeaks(seed, n = 24) {
+      const arr = [];
+      let x = (seed || 7) * 9301 + 49297;
+      for (let i = 0; i < n; i++) {
+        x = (x * 9301 + 49297) % 233280;
+        const env = Math.sin((i / (n - 1)) * Math.PI);
+        arr.push(Math.round((24 + (x / 233280) * 68) * (0.45 + 0.55 * env)));
+      }
+      return arr;
+    }
+
+    /* ============================================================
+       2. STATE + INDEXEDDB (Real Audio Clips Survive Page Reload!)
+       ============================================================ */
+    function loadMeta() {
+      const def = {
+        theme: 'dark',
+        title: 'Velour Notes',
+        pin: '1234',
+        moodId: 'cute',
+        view: 'chat',
+        messages: []
+      };
+      try {
+        const raw = localStorage.getItem(STORE_KEY);
+        if (!raw) return def;
+        const p = JSON.parse(raw);
+        return { ...def, ...p, messages: Array.isArray(p.messages) ? p.messages : [] };
+      } catch (e) {
+        return def;
+      }
+    }
+
+    const state = loadMeta();
+    const saveMeta = () => {
+      try { localStorage.setItem(STORE_KEY, JSON.stringify(state)); } catch (e) {}
+    };
+
+    const memBlobs = new Map();
+    const memUrls = new Map();
+    let dbPromise = null;
+
+    function openDB() {
+      if (dbPromise) return dbPromise;
+      dbPromise = new Promise(resolve => {
+        try {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = e => {
+            const db = e.target.result;
+            if (!db.objectStoreNames.contains(DB_STORE)) db.createObjectStore(DB_STORE);
+          };
+          req.onsuccess = () => resolve(req.result);
+          req.onerror = () => resolve(null);
+        } catch (e) {
+          resolve(null);
+        }
+      });
+      return dbPromise;
+    }
+
+    async function saveClipBlob(id, blob) {
+      memBlobs.set(id, blob);
+      const db = await openDB();
+      if (!db) return;
+      try {
+        await new Promise(res => {
+          const tx = db.transaction(DB_STORE, 'readwrite');
+          tx.objectStore(DB_STORE).put(blob, id);
+          tx.oncomplete = res;
+          tx.onerror = res;
+        });
+      } catch (e) {}
+    }
+
+    async function getClipBlob(id) {
+      if (memBlobs.has(id)) return memBlobs.get(id);
+      const db = await openDB();
+      if (!db) return null;
+      return new Promise(res => {
+        try {
+          const tx = db.transaction(DB_STORE, 'readonly');
+          const r = tx.objectStore(DB_STORE).get(id);
+          r.onsuccess = () => {
+            if (r.result) memBlobs.set(id, r.result);
+            res(r.result || null);
+          };
+          r.onerror = () => res(null);
+        } catch (e) {
+          res(null);
+        }
+      });
+    }
+
+    async function getClipUrl(id) {
+      if (memUrls.has(id)) return memUrls.get(id);
+      const blob = await getClipBlob(id);
+      if (!blob) return null;
+      const url = URL.createObjectURL(blob);
+      memUrls.set(id, url);
+      return url;
+    }
+
+    async function clearAllClips() {
+      memUrls.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} });
+      memUrls.clear();
+      memBlobs.clear();
+      const db = await openDB();
+      if (!db) return;
+      try {
+        const tx = db.transaction(DB_STORE, 'readwrite');
+        tx.objectStore(DB_STORE).clear();
+      } catch (e) {}
+    }
+
+    /* ============================================================
+       3. UI HELPERS (Toast, Theme, Header, Counts)
+       ============================================================ */
+    let toastTimer = null;
+    function toast(msg, isErr = false) {
+      const el = $('toast');
+      el.textContent = msg;
+      el.className = isErr ? 'toast err' : 'toast';
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => el.classList.add('hidden'), 2600);
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      const meta = document.querySelector('meta[name="theme-color"]');
+      if (meta) meta.setAttribute('content', state.theme === 'dark' ? '#151E27' : '#DCE8F2');
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      applyTheme();
+      saveMeta();
+    }
+
+    function setStatus(txt, color = '#6FD19D') {
+      $('status-text').textContent = txt;
+      $('status-dot').style.background = color;
+    }
+
+    function updateHeader() {
+      const t = state.title || 'Velour Notes';
+      $('chat-title').textContent = t;
+      $('avatar-letter').textContent = t.charAt(0).toUpperCase();
+      $('input-title').value = t;
+      $('input-pin').value = state.pin || '1234';
+      $('count-saved').textContent = String(state.messages.filter(m => m.starred).length);
+      $('count-locked').textContent = String(state.messages.filter(m => m.locked).length);
+      document.querySelectorAll('.nav-tab').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.view === state.view);
+      });
+    }
+
+    function waveHTML(peaks, fgColor) {
+      const bars = peaks.map(h => `<span style="height:${Math.max(20, h)}%;"></span>`).join('');
+      const fgBars = peaks.map(h => `<span style="height:${Math.max(20, h)}%;background:${fgColor};"></span>`).join('');
+      return `<div class="wave-layer wave-bg">${bars}</div><div class="wave-layer wave-fg">${fgBars}</div>`;
+    }
+
+    const PLAY_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" style="margin-left:2px"><polygon points="6 4 20 12 6 20 6 4"></polygon></svg>';
+    const PAUSE_SVG = '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="4" width="4" height="16" rx="1"></rect><rect x="14" y="4" width="4" height="16" rx="1"></rect></svg>';
+
+    /* ============================================================
+       4. MESSAGE RENDERING (Event Delegation — Zero Inline Soup)
+       ============================================================ */
+    function renderMessages(scrollEnd = false) {
+      updateHeader();
+      const box = $('messages');
+      let list = state.messages;
+      if (state.view === 'saved') list = state.messages.filter(m => m.starred);
+      if (state.view === 'locked') list = state.messages.filter(m => m.locked);
+
+      if (!list.length) {
+        const emptyTitle = state.view === 'saved' ? 'No saved notes' : state.view === 'locked' ? 'No locked notes' : 'Ready to record';
+        const emptyDesc = state.view === 'chat'
+          ? 'Tap the blue Mic button to record your real voice, tune it (Cute / Deep / Whisper), and send it with a message.'
+          : 'Tap the bookmark or envelope icon to fill this tab.';
+        box.innerHTML = `<div class="empty-state"><h2>${emptyTitle}</h2><p>${emptyDesc}</p></div>`;
+        return;
+      }
+
+      const today = new Date().toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+      let html = `<div class="date-chip">${state.view === 'saved' ? 'Saved' : state.view === 'locked' ? 'Time-Locks' : today}</div>`;
+
+      for (let i = 0; i < list.length; i++) {
+        const m = list[i];
+        const isMine = m.sender !== 'partner';
+        const mood = getMood(m.mood);
+        const playing = player.id === m.id;
+        const fgColor = isMine ? '#FFFFFF' : mood.color;
+
+        if (m.locked) {
+          html += `
+            <div class="msg-row ${isMine ? 'mine' : 'partner'}" data-id="${m.id}">
+              <div class="bubble ${isMine ? 'mine' : 'partner'}">
+                <div class="quote-box">
+                  <div class="quote-label">Time-Lock</div>
+                  <p class="quote-text">“${esc(m.lockHint || 'Tap to open')}”</p>
+                </div>
+                <div class="row" style="justify-content:space-between;">
+                  <button type="button" class="unlock-btn" data-act="unlock" data-id="${m.id}">Open Note</button>
+                  <span class="msg-meta">${esc(m.time)}</span>
+                </div>
+              </div>
+            </div>`;
+          continue;
+        }
+
+        const peaks = Array.isArray(m.peaks) && m.peaks.length ? m.peaks : makePeaks(i + 3);
+        const capHtml = m.hasAudio ? `
+          <button type="button" class="capsule" data-act="play" data-id="${m.id}" aria-label="Play ${mood.name}">
+            <span class="cap-play" data-role="icon">${playing ? PAUSE_SVG : PLAY_SVG}</span>
+            <span class="cap-body">
+              <span class="wave-wrap" data-role="wave">${waveHTML(peaks, fgColor)}</span>
+              <span class="cap-info">
+                <span class="cap-mood">
+                  <span class="cap-dot" style="background:${isMine ? '#FFFFFF' : mood.color};"></span>
+                  ${mood.name}
+                </span>
+                <span class="cap-time" data-role="time">${fmtTime(m.duration)}</span>
+              </span>
+            </span>
+          </button>` : '';
+
+        const sideHtml = `
+          <div class="side-actions">
+            <button type="button" class="side-btn ${m.starred ? 'saved' : ''}" data-act="star" data-id="${m.id}" title="Save" aria-label="Save">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="${m.starred ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"></path></svg>
+            </button>
+            ${m.hasAudio ? `
+            <button type="button" class="side-btn" data-act="share" data-id="${m.id}" title="Share Voice" aria-label="Share Voice">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"></path><polyline points="16 6 12 2 8 6"></polyline><line x1="12" y1="2" x2="12" y2="15"></line></svg>
+            </button>` : ''}
+            <button type="button" class="side-btn" data-act="del" data-id="${m.id}" title="Delete" aria-label="Delete">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+            </button>
+          </div>`;
+
+        html += `
+          <div class="msg-row ${isMine ? 'mine' : 'partner'}" data-id="${m.id}">
+            ${isMine ? sideHtml : ''}
+            <div class="bubble ${isMine ? 'mine' : 'partner'}">
+              ${m.text ? `<p class="msg-text">${esc(m.text)}</p>` : ''}
+              ${capHtml}
+              <div class="msg-meta">
+                <span>${esc(m.time)}</span>
+                ${isMine ? '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="20 6 9 17 4 12"></polyline></svg>' : ''}
+              </div>
+            </div>
+            ${!isMine ? sideHtml : ''}
+          </div>`;
+      }
+
+      box.innerHTML = html;
+      if (scrollEnd) {
+        requestAnimationFrame(() => { box.scrollTop = box.scrollHeight; });
+      }
+    }
+
+    /* ============================================================
+       5. LIGHTWEIGHT REAL AUDIO ENGINE (Hardware Pitch + Zero Lag)
+       No heavy ConvolverNode! Always plays your REAL voice!
+       ============================================================ */
+    let audioCtx = null;
+    const getCtx = () => {
+      try {
+        if (!audioCtx) {
+          const AC = window.AudioContext || window.webkitAudioContext;
+          if (AC) audioCtx = new AC();
+        }
+        if (audioCtx && audioCtx.state === 'suspended') {
+          audioCtx.resume().catch(() => {});
+        }
+        return audioCtx;
+      } catch (e) {
+        return null;
+      }
+    };
+
+    const player = {
+      id: null,
+      stopFn: null
+    };
+
+    function stopPlayback() {
+      if (player.stopFn) {
+        const fn = player.stopFn;
+        player.stopFn = null;
+        fn();
+      }
+      const prev = player.id;
+      player.id = null;
+      if (prev === '__studio__') {
+        $('studio-play-btn').innerHTML = PLAY_SVG;
+        const fg = $('studio-wave').querySelector('.wave-fg');
+        if (fg) fg.style.clipPath = 'inset(0 100% 0 0)';
+        if (draft) $('studio-dur').textContent = fmtTime(draft.duration);
+      } else if (prev) {
+        const row = $('messages').querySelector(`.msg-row[data-id="${prev}"]`);
+        if (row) {
+          const icon = row.querySelector('[data-role="icon"]');
+          const fg = row.querySelector('.wave-fg');
+          const t = row.querySelector('[data-role="time"]');
+          const m = state.messages.find(x => x.id === prev);
+          if (icon) icon.innerHTML = PLAY_SVG;
+          if (fg) fg.style.clipPath = 'inset(0 100% 0 0)';
+          if (t && m) t.textContent = fmtTime(m.duration);
+        }
+      }
+      setStatus('Local Mode • Ready');
+    }
+
+    function playHtmlAudio(url, mood, bypass, fallbackDur, onProg, onDone) {
+      const a = new Audio();
+      a.src = url;
+      a.playsInline = true;
+      const rate = bypass ? 1.0 : mood.rate;
+      // Preserve pitch OFF shifts voice pitch smoothly in hardware (0% CPU lag)
+      if ('preservesPitch' in a) a.preservesPitch = false;
+      if ('mozPreservesPitch' in a) a.mozPreservesPitch = false;
+      if ('webkitPreservesPitch' in a) a.webkitPreservesPitch = false;
+      a.playbackRate = rate;
+
+      let done = false;
+      let raf = null;
+
+      const finish = () => {
+        if (done) return;
+        done = true;
+        if (raf) cancelAnimationFrame(raf);
+        try { a.pause(); a.src = ''; } catch (e) {}
+        onDone();
+      };
+
+      const tick = () => {
+        if (done) return;
+        const rawDur = (isFinite(a.duration) && a.duration > 0.2) ? a.duration : Math.max(0.5, fallbackDur);
+        const p = Math.min(1, a.currentTime / rawDur);
+        onProg(p, (rawDur - a.currentTime) / rate);
+        if (!a.paused && !a.ended) raf = requestAnimationFrame(tick);
+      };
+
+      a.onended = finish;
+      a.onerror = () => {
+        toast('Could not play audio clip', true);
+        finish();
+      };
+      a.play().then(() => {
+        if (!done) raf = requestAnimationFrame(tick);
+      }).catch(() => {
+        toast('Tap play again to listen', true);
+        finish();
+      });
+
+      return finish;
+    }
+
+    function playDecodedLight(buffer, mood, onProg, onDone) {
+      const ctx = getCtx();
+      if (!ctx) { onDone(); return () => {}; }
+
+      const src = ctx.createBufferSource();
+      src.buffer = buffer;
+      src.playbackRate.value = mood.rate;
+
+      const filt = ctx.createBiquadFilter();
+      filt.type = mood.filter;
+      filt.frequency.value = mood.freq;
+      if (mood.gain) filt.gain.value = mood.gain;
+      if (mood.filter === 'bandpass') filt.Q.value = 0.7;
+
+      src.connect(filt);
+      filt.connect(ctx.destination);
+
+      // Tiny cheap echo ONLY for Whisper / Vinyl (no heavy convolution!)
+      let delay = null;
+      if (mood.delay > 0) {
+        delay = ctx.createDelay(0.4);
+        delay.delayTime.value = mood.delay;
+        const wet = ctx.createGain();
+        wet.gain.value = 0.22;
+        filt.connect(delay);
+        delay.connect(wet);
+        wet.connect(ctx.destination);
+      }
+
+      const total = Math.max(0.3, buffer.duration / mood.rate);
+      const t0 = ctx.currentTime;
+      let done = false;
+      let raf = null;
+
+      const stop = () => {
+        if (done) return;
+        done = true;
+        if (raf) cancelAnimationFrame(raf);
+        try { src.stop(); } catch (e) {}
+        onDone();
+      };
+
+      const tick = () => {
+        if (done) return;
+        const el = ctx.currentTime - t0;
+        const p = Math.min(1, el / total);
+        onProg(p, Math.max(0, total - el));
+        if (p < 1) raf = requestAnimationFrame(tick);
+      };
+
+      src.onended = stop;
+      src.start();
+      raf = requestAnimationFrame(tick);
+      return stop;
+    }
+
+    async function startMessagePlay(msgId) {
+      if (player.id === msgId) { stopPlayback(); return; }
+      stopPlayback();
+
+      const msg = state.messages.find(m => m.id === msgId);
+      if (!msg || !msg.hasAudio) return;
+
+      const url = await getClipUrl(msgId);
+      if (!url) {
+        toast('Audio file missing', true);
+        return;
+      }
+
+      const row = $('messages').querySelector(`.msg-row[data-id="${msgId}"]`);
+      const icon = row && row.querySelector('[data-role="icon"]');
+      const fg = row && row.querySelector('.wave-fg');
+      const timeEl = row && row.querySelector('[data-role="time"]');
+      const mood = getMood(msg.mood);
+
+      player.id = msgId;
+      if (icon) icon.innerHTML = PAUSE_SVG;
+      setStatus(`Playing • ${mood.name}`, mood.color);
+
+      let lastSec = -1;
+      const onProg = (p, rem) => {
+        if (fg) fg.style.clipPath = `inset(0 ${((1 - p) * 100).toFixed(1)}% 0 0)`;
+        const r = Math.max(0, Math.ceil(rem));
+        if (timeEl && r !== lastSec) { lastSec = r; timeEl.textContent = fmtTime(r); }
+      };
+
+      player.stopFn = playHtmlAudio(url, mood, false, msg.duration || 3, onProg, () => {
+        if (player.id === msgId) stopPlayback();
+      });
+    }
+
+    /* ============================================================
+       6. ROCK-SOLID MICROPHONE RECORDING (NO PREMATURE TIMEOUT!)
+       ============================================================ */
+    let rec = {
+      active: false,
+      mr: null,
+      stream: null,
+      chunks: [],
+      t0: 0,
+      timer: null,
+      mime: ''
+    };
+
+    function pickMime() {
+      if (!window.MediaRecorder || typeof MediaRecorder.isTypeSupported !== 'function') return '';
+      const types = ['audio/mp4', 'audio/webm;codecs=opus', 'audio/webm', 'audio/ogg;codecs=opus'];
+      return types.find(t => MediaRecorder.isTypeSupported(t)) || '';
+    }
+
+    function setRecUI(show, label = 'Tap Allow if asked…') {
+      $('rec-bar').classList.toggle('hidden', !show);
+      $('composer').classList.toggle('hidden', show);
+      if (show) $('rec-label').textContent = label;
+    }
+
+    function releaseTracks() {
+      if (rec.stream) {
+        try { rec.stream.getTracks().forEach(t => t.stop()); } catch (e) {}
+        rec.stream = null;
+      }
+    }
+
+    function startRecording() {
+      if (rec.active) return;
+      stopPlayback();
+
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        toast('Use https:// link or paperclip to record', true);
+        return;
+      }
+
+      rec.active = true;
+      rec.chunks = [];
+      rec.t0 = Date.now();
+      $('rec-timer').textContent = '0:00';
+      setRecUI(true, 'Allow mic if asked…');
+      setStatus('Opening mic…', '#F06C76');
+
+      // IMPORTANT: Call getUserMedia directly inside click handler with ZERO premature timeout!
+      navigator.mediaDevices.getUserMedia({
+        audio: {
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true
+        }
+      }).then(stream => {
+        if (!rec.active) {
+          stream.getTracks().forEach(t => t.stop());
+          return;
+        }
+        rec.stream = stream;
+        rec.t0 = Date.now();
+        const mime = pickMime();
+        rec.mime = mime;
+
+        let mr;
+        try {
+          mr = mime ? new MediaRecorder(stream, { mimeType: mime, audioBitsPerSecond: 32000 }) : new MediaRecorder(stream);
+        } catch (e) {
+          // Older Android fallback with zero options
+          mr = new MediaRecorder(stream);
+        }
+        rec.mr = mr;
+
+        mr.ondataavailable = e => {
+          if (e.data && e.data.size > 0) rec.chunks.push(e.data);
+        };
+
+        mr.onstop = () => {
+          const dur = (Date.now() - rec.t0) / 1000;
+          const finalMime = rec.mime || (rec.chunks[0] && rec.chunks[0].type) || 'audio/webm';
+          const blob = new Blob(rec.chunks, { type: finalMime });
+          releaseTracks();
+          if (dur < 0.45 || blob.size < 200) {
+            toast('Hold a little longer to record', true);
+            return;
+          }
+          openStudio(blob, Math.min(120, dur));
+        };
+
+        mr.start(250);
+        $('rec-label').textContent = 'Recording voice…';
+        setStatus('Recording…', '#F06C76');
+        rec.timer = setInterval(() => {
+          const sec = (Date.now() - rec.t0) / 1000;
+          $('rec-timer').textContent = fmtTime(sec);
+          if (sec >= 90) finishRecording();
+        }, 500);
+      }).catch(err => {
+        rec.active = false;
+        clearInterval(rec.timer);
+        releaseTracks();
+        setRecUI(false);
+        setStatus('Local Mode • Ready');
+        const name = (err && err.name) || '';
+        if (name === 'NotAllowedError' || name === 'PermissionDeniedError') {
+          toast('Mic blocked — allow Mic in browser site settings', true);
+        } else if (name === 'NotFoundError') {
+          toast('No microphone found', true);
+        } else {
+          toast('Mic unavailable — try the paperclip button', true);
+        }
+      });
+    }
+
+    function cancelRecording() {
+      rec.active = false;
+      clearInterval(rec.timer);
+      if (rec.mr && rec.mr.state !== 'inactive') {
+        rec.mr.onstop = null;
+        try { rec.mr.stop(); } catch (e) {}
+      }
+      rec.mr = null;
+      releaseTracks();
+      setRecUI(false);
+      setStatus('Local Mode • Ready');
+    }
+
+    function finishRecording() {
+      if (!rec.active) return;
+      clearInterval(rec.timer);
+      rec.active = false;
+      setRecUI(false);
+      setStatus('Local Mode • Ready');
+      if (rec.mr && rec.mr.state !== 'inactive') {
+        try { rec.mr.stop(); } catch (e) { releaseTracks(); }
+      } else {
+        releaseTracks();
+      }
+    }
+
+    /* Release mic if user leaves app tab */
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && rec.active) cancelRecording();
+    });
+
+    /* ============================================================
+       7. VOICE MOOD STUDIO (Preview Original vs Tuned on Real Audio)
+       ============================================================ */
+    let draft = null;
+    let timeLockOn = false;
+
+    function openStudio(blob, duration) {
+      if (draft && draft.url) {
+        try { URL.revokeObjectURL(draft.url); } catch (e) {}
+      }
+      const url = URL.createObjectURL(blob);
+      draft = {
+        blob,
+        url,
+        buffer: null,
+        duration: Math.max(0.6, Number(duration.toFixed(1))),
+        peaks: makePeaks(Math.floor(Math.random() * 90) + 1),
+        moodId: state.moodId || 'cute',
+        orig: false
+      };
+
+      // Optional non-blocking decode for lighter EQ/echo on Whisper & Vinyl
+      const ctx = getCtx();
+      if (ctx) {
+        blob.arrayBuffer()
+          .then(ab => ctx.decodeAudioData(ab.slice(0)))
+          .then(decoded => {
+            if (draft && draft.url === url) {
+              draft.buffer = decoded;
+              if (decoded.duration > 0.3) draft.duration = Math.min(120, decoded.duration);
+              $('studio-dur').textContent = fmtTime(draft.duration);
+            }
+          })
+          .catch(() => { /* HTML5 Audio fallback handles playback cleanly */ });
+      }
+
+      $('studio').classList.remove('hidden');
+      $('studio-dur').textContent = fmtTime(draft.duration);
+      $('studio-wave').innerHTML = waveHTML(draft.peaks, getMood(draft.moodId).color);
+      renderMoodChips();
+      updateCompareUI();
+      updateFab();
+    }
+
+    function renderMoodChips() {
+      const cur = draft ? draft.moodId : state.moodId;
+      $('mood-row').innerHTML = MOODS.map(m => {
+        const on = m.id === cur;
+        return `<button type="button" class="mood-chip" data-mood="${m.id}" style="${on ? `background:${m.color};border-color:${m.color};color:#fff;` : ''}"><span class="cap-dot" style="background:${on ? '#fff' : m.color};"></span>${m.name}</button>`;
+      }).join('');
+    }
+
+    function updateCompareUI() {
+      if (!draft) return;
+      $('cmp-orig').classList.toggle('active', draft.orig);
+      $('cmp-tuned').classList.toggle('active', !draft.orig);
+    }
+
+    function playStudio() {
+      if (!draft) return;
+      if (player.id === '__studio__') { stopPlayback(); return; }
+      stopPlayback();
+
+      const mood = getMood(draft.moodId);
+      const bypass = draft.orig;
+      player.id = '__studio__';
+      $('studio-play-btn').innerHTML = PAUSE_SVG;
+
+      const fg = $('studio-wave').querySelector('.wave-fg');
+      let lastSec = -1;
+      const onProg = (p, rem) => {
+        if (fg) fg.style.clipPath = `inset(0 ${((1 - p) * 100).toFixed(1)}% 0 0)`;
+        const r = Math.max(0, Math.ceil(rem));
+        if (r !== lastSec) { lastSec = r; $('studio-dur').textContent = fmtTime(r); }
+      };
+      const onDone = () => { if (player.id === '__studio__') stopPlayback(); };
+
+      // Use lightweight Web Audio EQ for Whisper/Vinyl when decoded, else fast hardware HTML Audio
+      if (!bypass && draft.buffer && (mood.id === 'whisper' || mood.id === 'vinyl')) {
+        player.stopFn = playDecodedLight(draft.buffer, mood, onProg, onDone);
+      } else {
+        player.stopFn = playHtmlAudio(draft.url, mood, bypass, draft.duration, onProg, onDone);
+      }
+    }
+
+    function discardDraft() {
+      stopPlayback();
+      if (draft && draft.url) {
+        try { URL.revokeObjectURL(draft.url); } catch (e) {}
+      }
+      draft = null;
+      $('studio').classList.add('hidden');
+      updateFab();
+    }
+
+    /* ============================================================
+       8. COMPOSER, SEND, SHARE, DELETE
+       ============================================================ */
+    function updateFab() {
+      const hasContent = $('chat-input').value.trim().length > 0 || Boolean(draft);
+      $('btn-send').classList.toggle('hidden', !hasContent);
+      $('btn-mic').classList.toggle('hidden', hasContent);
+    }
+
+    async function sendMessage() {
+      const inp = $('chat-input');
+      const text = inp.value.trim();
+      const d = draft;
+      if (!text && !d) return;
+
+      stopPlayback();
+      const id = 'v' + Date.now();
+      const lockHint = timeLockOn ? ($('lock-hint').value.trim() || 'Open when you smile') : '';
+
+      const msg = {
+        id,
+        sender: 'me',
+        text,
+        mood: d ? d.moodId : state.moodId,
+        hasAudio: Boolean(d),
+        duration: d ? d.duration : 0,
+        peaks: d ? d.peaks : [],
+        time: nowClock(),
+        starred: false,
+        locked: timeLockOn,
+        lockHint
+      };
+
+      if (d) {
+        memUrls.set(id, d.url);
+        await saveClipBlob(id, d.blob);
+      }
+
+      state.messages.push(msg);
+      if (state.view !== 'chat') state.view = 'chat';
+      saveMeta();
+
+      inp.value = '';
+      inp.style.height = 'auto';
+      draft = null;
+      $('studio').classList.add('hidden');
+      timeLockOn = false;
+      $('lock-row').classList.add('hidden');
+      $('btn-timelock').classList.remove('active');
+      $('lock-hint').value = '';
+      updateFab();
+      renderMessages(true);
+    }
+
+    async function shareAudio(msgId) {
+      const blob = await getClipBlob(msgId);
+      if (!blob) { toast('Audio file missing', true); return; }
+      const ext = (blob.type || '').includes('mp4') ? 'm4a' : (blob.type || '').includes('ogg') ? 'ogg' : 'webm';
+      const file = new File([blob], `velour-${msgId}.${ext}`, { type: blob.type || 'audio/webm' });
+
+      if (navigator.canShare && navigator.canShare({ files: [file] })) {
+        try {
+          await navigator.share({ files: [file], title: 'Velour Voice Note' });
+          return;
+        } catch (e) {
+          if (e && e.name === 'AbortError') return;
+        }
+      }
+      const url = await getClipUrl(msgId);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `velour-${msgId}.${ext}`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      toast('Voice clip saved');
+    }
+
+    /* ============================================================
+       9. PIN LOCK & SETTINGS
+       ============================================================ */
+    let pinBuf = '';
+    const updatePinDots = () => {
+      document.querySelectorAll('#pin-dots .pin-dot').forEach((d, i) => {
+        d.classList.toggle('filled', i < pinBuf.length);
+      });
+    };
+
+    function openSettings() {
+      updateHeader();
+      $('settings-overlay').classList.remove('hidden');
+    }
+    function closeSettings() {
+      $('settings-overlay').classList.add('hidden');
+      $('btn-clear-all').dataset.armed = '0';
+      $('btn-clear-all').textContent = 'Clear All Messages';
+    }
+
+    /* ============================================================
+       10. WIRE EVENTS (Clean, Zero Global Pollution)
+       ============================================================ */
+    $('btn-open-settings').addEventListener('click', openSettings);
+    $('btn-menu').addEventListener('click', openSettings);
+    $('btn-close-settings').addEventListener('click', closeSettings);
+    $('settings-overlay').addEventListener('click', e => { if (e.target.id === 'settings-overlay') closeSettings(); });
+
+    $('btn-theme').addEventListener('click', toggleTheme);
+    $('btn-modal-theme').addEventListener('click', toggleTheme);
+
+    $('btn-save-title').addEventListener('click', () => {
+      const v = $('input-title').value.trim();
+      if (!v) { toast('Enter a name', true); return; }
+      state.title = v;
+      saveMeta();
+      updateHeader();
+      toast('Saved');
+    });
+
+    $('btn-save-pin').addEventListener('click', () => {
+      const v = $('input-pin').value.trim();
+      if (!/^\d{4}$/.test(v)) { toast('Use 4 digits', true); return; }
+      state.pin = v;
+      saveMeta();
+      toast('PIN updated');
+    });
+
+    let clearTimer = null;
+    $('btn-clear-all').addEventListener('click', async () => {
+      const b = $('btn-clear-all');
+      if (b.dataset.armed !== '1') {
+        b.dataset.armed = '1';
+        b.textContent = 'Tap again to Clear All';
+        clearTimeout(clearTimer);
+        clearTimer = setTimeout(() => { b.dataset.armed = '0'; b.textContent = 'Clear All Messages'; }, 3000);
+        return;
+      }
+      stopPlayback();
+      state.messages = [];
+      saveMeta();
+      await clearAllClips();
+      renderMessages();
+      closeSettings();
+      toast('Cleared');
+    });
+
+    $('btn-lock').addEventListener('click', () => {
+      stopPlayback();
+      pinBuf = '';
+      updatePinDots();
+      $('pin-hint').textContent = 'Enter 4-digit PIN';
+      $('pin-overlay').classList.remove('hidden');
+    });
+
+    $('pin-grid').addEventListener('click', e => {
+      const btn = e.target.closest('button[data-k]');
+      if (!btn) return;
+      const k = btn.dataset.k;
+      if (k === 'clr') { pinBuf = ''; updatePinDots(); return; }
+      if (k === 'del') { pinBuf = pinBuf.slice(0, -1); updatePinDots(); return; }
+      if (pinBuf.length >= 4) return;
+      pinBuf += k;
+      updatePinDots();
+      if (pinBuf.length === 4) {
+        if (pinBuf === (state.pin || '1234')) {
+          $('pin-overlay').classList.add('hidden');
+          pinBuf = '';
+          updatePinDots();
+        } else {
+          $('pin-hint').textContent = 'Wrong PIN (default 1234)';
+          setTimeout(() => { pinBuf = ''; updatePinDots(); }, 280);
+        }
+      }
+    });
+
+    document.querySelector('.nav-bar').addEventListener('click', e => {
+      const tab = e.target.closest('.nav-tab');
+      if (!tab) return;
+      state.view = tab.dataset.view;
+      saveMeta();
+      renderMessages();
+    });
+
+    $('messages').addEventListener('click', e => {
+      const btn = e.target.closest('[data-act]');
+      if (!btn) return;
+      const { act, id } = btn.dataset;
+      if (act === 'play') startMessagePlay(id);
+      else if (act === 'star') {
+        const m = state.messages.find(x => x.id === id);
+        if (m) { m.starred = !m.starred; saveMeta(); renderMessages(); }
+      } else if (act === 'unlock') {
+        const m = state.messages.find(x => x.id === id);
+        if (m) { m.locked = false; saveMeta(); renderMessages(); toast('Unlocked'); }
+      } else if (act === 'share') {
+        shareAudio(id);
+      } else if (act === 'del') {
+        if (player.id === id) stopPlayback();
+        state.messages = state.messages.filter(x => x.id !== id);
+        saveMeta();
+        renderMessages();
+      }
+    });
+
+    $('btn-mic').addEventListener('click', startRecording);
+    $('rec-cancel').addEventListener('click', cancelRecording);
+    $('rec-done').addEventListener('click', finishRecording);
+    $('btn-send').addEventListener('click', sendMessage);
+
+    $('btn-attach').addEventListener('click', () => $('file-input').click());
+    $('file-input').addEventListener('change', e => {
+      const f = e.target.files && e.target.files[0];
+      e.target.value = '';
+      if (!f) return;
+      cancelRecording();
+      openStudio(f, 4);
+    });
+
+    $('btn-timelock').addEventListener('click', () => {
+      timeLockOn = !timeLockOn;
+      $('lock-row').classList.toggle('hidden', !timeLockOn);
+      $('btn-timelock').classList.toggle('active', timeLockOn);
+      if (timeLockOn) $('lock-hint').focus();
+    });
+    $('lock-cancel').addEventListener('click', () => {
+      timeLockOn = false;
+      $('lock-row').classList.add('hidden');
+      $('btn-timelock').classList.remove('active');
+    });
+
+    let resizeQueued = false;
+    $('chat-input').addEventListener('input', () => {
+      updateFab();
+      if (resizeQueued) return;
+      resizeQueued = true;
+      requestAnimationFrame(() => {
+        const el = $('chat-input');
+        el.style.height = 'auto';
+        el.style.height = Math.min(110, el.scrollHeight) + 'px';
+        resizeQueued = false;
+      });
+    });
+
+    $('chat-input').addEventListener('keydown', e => {
+      if (e.key === 'Enter' && !e.shiftKey) {
+        e.preventDefault();
+        sendMessage();
+      }
+    });
+
+    $('studio-play-btn').addEventListener('click', playStudio);
+    $('studio-discard-btn').addEventListener('click', discardDraft);
+    $('cmp-orig').addEventListener('click', () => {
+      if (!draft) return;
+      draft.orig = true;
+      updateCompareUI();
+      playStudio();
+    });
+    $('cmp-tuned').addEventListener('click', () => {
+      if (!draft) return;
+      draft.orig = false;
+      updateCompareUI();
+      playStudio();
+    });
+    $('mood-row').addEventListener('click', e => {
+      const chip = e.target.closest('.mood-chip');
+      if (!chip || !draft) return;
+      state.moodId = chip.dataset.mood;
+      draft.moodId = chip.dataset.mood;
+      draft.orig = false;
+      saveMeta();
+      renderMoodChips();
+      updateCompareUI();
+      const fg = $('studio-wave').querySelector('.wave-fg');
+      if (fg) fg.querySelectorAll('span').forEach(s => s.style.background = getMood(draft.moodId).color);
+      playStudio();
+    });
+
+    /* Init */
+    applyTheme();
+    renderMessages(true);
+    updateFab();
+  </script>
+</body>
+</html>
